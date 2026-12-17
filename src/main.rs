@@ -9,7 +9,7 @@ fn main() -> ExitCode {
 
     if parametros.len() != 3 {
         println!("Quantidade errada de parâmetros. Execute assim:");
-        println!("./urna_eletronica_rust -- <arquivo_de_candidatos> <arquivo_de_relatorio>");
+        println!("./urna_eletronica -- <arquivo_de_candidatos> <arquivo_de_relatorio>");
         return ExitCode::FAILURE;
     }
 
