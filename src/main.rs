@@ -1,15 +1,16 @@
 use crate::dominio::urna::Urna;
 use std::env;
+use std::process::ExitCode;
 
 pub mod dominio;
 
-fn main() {
+fn main() -> ExitCode {
     let parametros: Vec<String> = env::args().collect();
 
     if parametros.len() != 3 {
         println!("Quantidade errada de parâmetros. Execute assim:");
         println!("./urna_eletronica_rust -- <arquivo_de_candidatos> <arquivo_de_relatorio>");
-        return;
+        return ExitCode::FAILURE;
     }
 
     let arquivo_candidatos = parametros
@@ -23,7 +24,7 @@ fn main() {
 
     if let Err(erro) = urna.carregar_candidatos_do_arquivo(arquivo_candidatos) {
         println!("Erro ao carregar os candidatos do arquivo: {erro:#?}");
-        return;
+        return ExitCode::FAILURE;
     }
 
     urna.votar("");
@@ -39,6 +40,8 @@ fn main() {
 
     if let Err(erro) = urna.salvar_relatorio_no_arquivo(arquivo_relatorio) {
         println!("Erro ao salvar o relatório no arquivo: {erro:#?}");
-        return;
+        return ExitCode::FAILURE;
     }
+
+    ExitCode::SUCCESS
 }
