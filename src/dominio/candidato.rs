@@ -24,6 +24,10 @@ impl Candidato {
         self.voto.calcular_porcentagem(votos_totais);
     }
 
+    pub fn formatar_para_relatorio(&self) -> String {
+        format!("{}: {}", self.nome(), self.voto.formatar_para_relatorio())
+    }
+
     pub fn numero(&self) -> &str {
         &self.numero
     }

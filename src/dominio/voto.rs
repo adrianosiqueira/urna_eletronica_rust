@@ -18,6 +18,10 @@ impl Voto {
         self.porcentagem = 100.0 * self.quantidade as f64 / votos_totais as f64;
     }
 
+    pub fn formatar_para_relatorio(&self) -> String {
+        format!("{} ({:.2}%)", self.quantidade(), self.porcentagem())
+    }
+
     pub fn quantidade(&self) -> usize {
         self.quantidade
     }

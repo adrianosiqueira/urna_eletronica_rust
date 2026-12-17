@@ -77,7 +77,21 @@ impl Urna {
     }
 
     pub fn imprimir_relatorio(&self) {
-        println!("{self:#?}");
+        for candidato in &self.candidatos {
+            println!("{}", candidato.formatar_para_relatorio());
+        }
+
+        println!();
+        println!(
+            "Votos brancos: {}",
+            self.votos_brancos.formatar_para_relatorio()
+        );
+        println!(
+            "Votos nulos: {}",
+            self.votos_nulos.formatar_para_relatorio()
+        );
+        println!();
+        println!("Total de votos: {}", self.votos_totais);
     }
 
     pub fn imprimir_candidatos_como_menu(&self) {
