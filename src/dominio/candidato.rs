@@ -23,6 +23,14 @@ impl Candidato {
     pub fn calcular_porcentagem(&mut self, votos_totais: usize) {
         self.voto.calcular_porcentagem(votos_totais);
     }
+
+    pub fn numero(&self) -> &str {
+        &self.numero
+    }
+
+    pub fn nome(&self) -> &str {
+        &self.nome
+    }
 }
 
 impl PartialEq<Candidato> for Candidato {

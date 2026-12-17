@@ -79,4 +79,10 @@ impl Urna {
     pub fn imprimir_relatorio(&self) {
         println!("{self:#?}");
     }
+
+    pub fn imprimir_candidatos_como_menu(&self) {
+        for candidato in &self.candidatos {
+            println!("{} - {}", candidato.numero(), candidato.nome());
+        }
+    }
 }

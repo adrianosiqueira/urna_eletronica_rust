@@ -1,6 +1,7 @@
 use crate::dominio::urna::Urna;
-use std::env;
+use std::io::Write;
 use std::process::ExitCode;
+use std::{env, io};
 
 pub mod dominio;
 
@@ -27,14 +28,29 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
 
-    urna.votar("");
-    urna.votar("00");
-    urna.votar("11");
-    urna.votar("11");
-    urna.votar("11");
-    urna.votar("11");
-    urna.votar("22");
+    let mut console = io::stdout();
+    let teclado = io::stdin();
+    let mut entrada_teclado = String::new();
 
+    loop {
+        println!(">> Em modo de VOTAÇÃO <<");
+        urna.imprimir_candidatos_como_menu();
+        print!("Digite o número do candidato: ");
+        console.flush().unwrap();
+
+        entrada_teclado.clear();
+        teclado
+            .read_line(&mut entrada_teclado)
+            .expect("Erro ao ler o número do candidato do teclado");
+        println!();
+
+        match entrada_teclado.trim() {
+            "SAIR" => break,
+            numero => urna.votar(numero),
+        }
+    }
+
+    println!(">> Resultado da eleição <<");
     urna.encerrar();
     urna.imprimir_relatorio();
 
