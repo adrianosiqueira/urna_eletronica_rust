@@ -28,18 +28,14 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
 
-    let mut console = io::stdout();
-    let teclado = io::stdin();
-    let mut entrada_teclado = String::new();
-
     loop {
         println!(">> Em modo de VOTAÇÃO <<");
         urna.imprimir_candidatos_como_menu();
         print!("Digite o número do candidato: ");
-        console.flush().unwrap();
+        io::stdout().flush().unwrap();
 
-        entrada_teclado.clear();
-        teclado
+        let mut entrada_teclado = String::new();
+        io::stdin()
             .read_line(&mut entrada_teclado)
             .expect("Erro ao ler o número do candidato do teclado");
         println!();
