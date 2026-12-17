@@ -1,10 +1,23 @@
 use crate::dominio::urna::Urna;
+use std::env;
 
 pub mod dominio;
 
 fn main() {
-    let arquivo_candidatos = "/home/adriano/urna.candidatos.txt";
-    let arquivo_relatorio = "/home/adriano/urna.relatorio.txt";
+    let parametros: Vec<String> = env::args().collect();
+
+    if parametros.len() != 3 {
+        println!("Quantidade errada de parâmetros. Execute assim:");
+        println!("./urna_eletronica_rust -- <arquivo_de_candidatos> <arquivo_de_relatorio>");
+        return;
+    }
+
+    let arquivo_candidatos = parametros
+        .get(1)
+        .expect("Está faltando o arquivo de candidatos");
+    let arquivo_relatorio = parametros
+        .get(2)
+        .expect("Está faltando o arquivo de relatório");
 
     let mut urna = Urna::novo();
 
