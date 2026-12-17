@@ -19,7 +19,6 @@ impl Urna {
 
     pub fn carregar_candidatos_do_arquivo(&mut self, caminho: &str) -> Result<(), io::Error> {
         let arquivo = OpenOptions::new().read(true).open(caminho)?;
-
         let leitor = BufReader::new(arquivo);
 
         for linha in leitor.lines() {
